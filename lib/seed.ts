@@ -431,9 +431,9 @@ export const seedDb: Db = {
     "seoTitle": "ZiHaD – Google Ads & Tracking Specialist",
     "seoDescription": "ZiHaD helps businesses build reliable Google Ads, Google Tag Manager, GA4, Meta Conversion API and server-side tracking systems so they can see what is really converting.",
     "ogImage": "",
-    "primaryColor": "#C6FF00",
-    "secondaryColor": "#7C3AED",
-    "accentColor": "#C6FF00",
+    "primaryColor": "#C6F21E",
+    "secondaryColor": "#6D28D9",
+    "accentColor": "#C6F21E",
     "footerText": "© 2026 ZiHaD. All rights reserved.",
     "mapEmbed": ""
   },

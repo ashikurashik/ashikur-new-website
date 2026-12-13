@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = await getCurrentTheme();
   const fontHref = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(theme.font)}:wght@400;500;600;700&display=swap`;
   const displayHref =
-    "https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap";
+    "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Permanent+Marker&family=Inter:wght@400;500;600;700;800&display=swap";
   return (
     <html lang="en" className="scroll-smooth">
       <head>

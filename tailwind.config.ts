@@ -7,9 +7,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "rgb(var(--primary-rgb, 198 255 0) / <alpha-value>)",
+        primary: "rgb(var(--primary-rgb, 198 242 30) / <alpha-value>)",
         secondary: "rgb(var(--secondary-rgb, 124 58 237) / <alpha-value>)",
-        accent: "rgb(var(--accent-rgb, 198 255 0) / <alpha-value>)",
+        accent: "rgb(var(--accent-rgb, 198 242 30) / <alpha-value>)",
         darkBg: "var(--bg, #050505)",
       },
       fontFamily: { sans: ["var(--font, Inter)", "system-ui", "sans-serif"] },
