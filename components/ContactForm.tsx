@@ -18,11 +18,11 @@ export default function ContactForm() {
       <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Your Name *</label><input name="name" required className={input} placeholder="Your name" /></div>
       <div className="grid sm:grid-cols-2 gap-6">
-        <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Phone</label><input name="phone" className={input} placeholder="+8801XXXXXXXXX" /></div>
+        <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Phone</label><input name="phone" className={input} placeholder="Your phone (optional)" /></div>
         <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Email Address *</label><input name="email" type="email" required className={input} placeholder="example@gmail.com" /></div>
       </div>
-      <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Subject</label><input name="subject" className={input} placeholder="Subject" /></div>
-      <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Your Message *</label><textarea name="message" rows={5} required className={input} placeholder="Tell me what you need help with — network, server, devices or user support..." /></div>
+      <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Service Needed</label><input name="subject" className={input} placeholder="Service needed — e.g. GA4 + GTM setup" /></div>
+      <div><label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Your Message *</label><textarea name="message" rows={5} required className={input} placeholder="Tell me about your project — what do you want to measure, and what is not working?" /></div>
       <button disabled={busy} className="w-full py-4 rounded-full bg-primary text-black font-extrabold text-base hover:brightness-110 hover:-translate-y-0.5 transition disabled:opacity-50">{busy ? "Sending..." : "Send Message →"}</button>
       {status && <p className="text-sm text-center text-accent">{status}</p>}
     </form>

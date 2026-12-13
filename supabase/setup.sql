@@ -1,7 +1,7 @@
--- Ashikur new website (separate from mdashikurrahman.vercel.app).
+-- ZiHaD tracking website (separate site, own ashikur2_* tables).
 -- Run once in the Supabase SQL Editor of the SAME project. Safe to re-run.
--- Creates ONLY ashikur2_* tables + ashikur2-media bucket; the old site's
--- site_content / site_theme / contact_messages are untouched.
+-- Creates ONLY ashikur2_* tables + ashikur2-media bucket; other sites'
+-- tables in the same project are untouched.
 -- Admin login is shared: admin_accounts / admin_sessions already exist
 -- (same email + password as the old site). If they do not exist yet,
 -- create them with the commented block at the bottom.

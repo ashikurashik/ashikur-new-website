@@ -1,7 +1,7 @@
 import { getCurrentDb } from "@/lib/contentServer";
 import ContactForm from "@/components/ContactForm";
 
-// New design (lime-black): homepage must reflect admin edits immediately.
+// ZiHaD design (lime-black, ppcbappi style): reflect admin edits immediately.
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -10,8 +10,14 @@ const NAV = [
   ["About", "#about"],
   ["Services", "#services"],
   ["Work", "#work"],
-  ["Certifications", "#certifications"],
+  ["Process", "#process"],
   ["Contact", "#contact"],
+] as const;
+
+const EVENT_ROWS = [
+  ["GA4 Configuration", "Fired"],
+  ["Ads Conversion", "Fired"],
+  ["Meta CAPI Event", "Sent"],
 ] as const;
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -35,6 +41,33 @@ function SectionHeading({ eyebrow, plain, script }: { eyebrow: string; plain: st
   );
 }
 
+/** Stylish fallback until a real photo is uploaded in the admin panel. */
+function TrackingPanel({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={`relative w-full rounded-[1.75rem] border border-white/15 shadow-2xl backdrop-blur-md ${compact ? "p-5" : "p-7"}`} style={{ background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}>
+      <div className="flex items-center justify-between">
+        <span className="font-display text-5xl uppercase leading-none" style={{ color: "var(--text)" }}>
+          Z<span className="text-primary">.</span>
+        </span>
+        <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--muted)" }}>
+          <span className="h-2 w-2 rounded-full bg-primary pulse-dot" /> Live events
+        </span>
+      </div>
+      <div className="mt-5 space-y-2.5 font-mono text-xs sm:text-[13px]">
+        {EVENT_ROWS.map(([name, status]) => (
+          <p key={name} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 px-3.5 py-2.5" style={{ background: "color-mix(in srgb, var(--surface) 85%, transparent)" }}>
+            <span style={{ color: "var(--muted)" }}>{name}</span>
+            <span className="flex items-center gap-1.5 font-bold text-primary"><span aria-hidden>✓</span>{status}</span>
+          </p>
+        ))}
+      </div>
+      <p className="mt-4 font-mono text-[11px]" style={{ color: "var(--muted)" }}>
+        GTM · GA4 · Google Ads · Meta CAPI
+      </p>
+    </div>
+  );
+}
+
 export default async function Home() {
   const db = await getCurrentDb();
   const p = db.profile;
@@ -42,14 +75,10 @@ export default async function Home() {
   const bySort = <T extends { sortOrder: number }>(arr: T[]) => [...arr].sort((a, b) => a.sortOrder - b.sortOrder);
   const services = bySort(visible(db.services));
   const skills = bySort(visible(db.skills));
-  const exps = bySort(visible(db.experiences));
-  const edus = bySort(visible(db.education));
   const projects = bySort(db.projects.filter((x) => x.published));
-  const certs = bySort(visible(db.certifications));
-  const tests = bySort(visible(db.testimonials));
   const socials = bySort(visible(db.socialLinks));
-  const marquee = [...new Set([...db.about.focusAreas, ...skills.map((s) => s.name)])].slice(0, 18);
-  const chips = ["MikroTik", "Windows Server", "Networking", "IT Support"];
+  const marquee = [...new Set([...db.about.focusAreas, ...skills.map((s) => s.name)])].slice(0, 14);
+  const chips = ["GA4", "GTM", "Meta CAPI", "Google Ads"];
   const chipPos = [
     "top-[6%] -left-2 sm:left-0",
     "top-[16%] -right-2 sm:right-0",
@@ -57,17 +86,22 @@ export default async function Home() {
     "bottom-[8%] right-2 sm:right-6",
   ];
   const principles = [
-    ["01", "Diagnose first", "I find the real cause before touching settings, so the same problem does not come back tomorrow."],
-    ["02", "Fix the root cause", "Quick workarounds help today; a proper fix keeps teachers, officers and students working every day."],
-    ["03", "Document everything", "Every change is noted down, so the next person — or future me — can understand the system fast."],
+    ["01", "Defined on purpose", "Every important action on your site is defined, named and tracked on purpose — nothing important is left to chance."],
+    ["02", "One source of truth", "Google Ads, GA4 and Meta receive the same, deduplicated conversions, so every platform tells the same story."],
+    ["03", "Data you can trust", "Bidding and reporting run on numbers that match reality, so budget decisions stop being guesses."],
   ];
   const process = [
-    ["Receive the request", "You explain the problem in plain words — by message, call or in person."],
-    ["Diagnose", "I check the device, network and accounts to find where it actually broke."],
-    ["Plan the fix", "The safest fix first, with downtime and risk kept as low as possible."],
-    ["Implement & test", "Apply the change, then test with you until it works the way you need."],
-    ["Document & follow up", "I note what changed and check back, so small issues stay small."],
+    ["Audit", "Understand your current setup and where tracking is breaking or missing."],
+    ["Plan", "Define exactly what should be tracked, where, and with what values."],
+    ["Implement", "Configure GTM, GA4, Google Ads and Meta tracking to the plan."],
+    ["Test", "Verify every event and conversion end to end before it goes live."],
+    ["Document", "Clear documentation and next steps, so you own your setup."],
   ];
+  const contactRows = [
+    ["◎", "Location", p.location],
+    ["✉", "Email", p.email],
+    ["☎", "Phone", p.phone],
+  ].filter(([, , value]) => value);
 
   return (
     <div className="relative min-h-screen overflow-x-clip" style={{ background: "var(--bg)", color: "var(--text)" }}>
@@ -81,7 +115,7 @@ export default async function Home() {
           }}
         >
           <a href="#home" className="font-display text-xl uppercase tracking-wide shrink-0" style={{ color: "var(--text)" }}>
-            Ashikur<span className="text-primary">.</span>
+            ZiHaD<span className="text-primary">.</span>
           </a>
           <nav className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 p-1">
             {NAV.map(([label, href], i) => (
@@ -97,7 +131,7 @@ export default async function Home() {
           </nav>
           <div className="flex items-center gap-2">
             <a href="#contact" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-extrabold text-black transition hover:brightness-110 hover:-translate-y-0.5">
-              Let&apos;s Talk <span aria-hidden>↗</span>
+              Get a Free Audit <span aria-hidden>↗</span>
             </a>
             <details className="relative lg:hidden">
               <summary className="cursor-pointer list-none rounded-full border border-white/15 px-4 py-2.5 text-sm font-bold [&::-webkit-details-marker]:hidden">
@@ -122,26 +156,23 @@ export default async function Home() {
           <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="animate-rise"><Eyebrow>{db.hero.badge}</Eyebrow></div>
-              <h1 className="animate-rise animate-rise-1 font-display uppercase leading-[0.92] mt-6 text-[17vw] sm:text-8xl xl:text-[7.5rem]" style={{ color: "var(--text)" }}>
-                I keep your
+              <h1 className="animate-rise animate-rise-1 font-display uppercase leading-[0.92] mt-6 text-[15vw] sm:text-8xl xl:text-[7rem]" style={{ color: "var(--text)" }}>
+                I make your
                 <br />
-                IT systems
+                marketing data
                 <br />
-                <span className="font-script normal-case text-primary inline-block -rotate-2 text-[19vw] sm:text-9xl xl:text-[8.5rem]">running.</span>
+                <span className="font-script normal-case text-primary inline-block -rotate-2 text-[17vw] sm:text-9xl xl:text-[8rem]">make sense.</span>
               </h1>
               <p className="animate-rise animate-rise-2 mt-7 max-w-xl text-base leading-relaxed sm:text-lg" style={{ color: "var(--muted)" }}>
-                {db.hero.tagline} Networking troubleshooting, Windows Server, MikroTik, VPN and
-                device configuration — solved fast, right at your desk.
+                {db.hero.tagline}
               </p>
               <div className="animate-rise animate-rise-3 mt-9 flex flex-wrap gap-3.5">
                 <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-extrabold text-black transition hover:brightness-110 hover:-translate-y-0.5" style={{ boxShadow: "0 14px 36px color-mix(in srgb, var(--primary) 35%, transparent)" }}>
-                  Contact Me <span aria-hidden>↗</span>
+                  Get a Free Tracking Audit <span aria-hidden>↗</span>
                 </a>
-                {p.resumeUrl && (
-                  <a href={p.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold transition hover:border-primary hover:text-primary">
-                    Download Resume
-                  </a>
-                )}
+                <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold transition hover:border-primary hover:text-primary">
+                  View My Work
+                </a>
               </div>
               {socials.length > 0 && (
                 <div className="animate-rise animate-rise-3 mt-9 flex flex-wrap items-center gap-2.5">
@@ -160,9 +191,13 @@ export default async function Home() {
                 <div aria-hidden className="orbit-ring absolute inset-0" />
                 <div aria-hidden className="orbit-ellipse absolute inset-[-4%]" />
                 <div aria-hidden className="absolute inset-[7%] rounded-full opacity-80" style={{ background: "radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--secondary) 85%, white), var(--secondary) 58%, color-mix(in srgb, var(--secondary) 55%, black))" }} />
-                {p.photo && (
+                {p.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.photo} alt={p.name} className="absolute inset-[10%] h-[80%] w-[80%] rounded-full object-cover object-top" />
+                ) : (
+                  <div className="absolute inset-[13%] flex items-center">
+                    <TrackingPanel compact />
+                  </div>
                 )}
                 {chips.map((chip, i) => (
                   <span
@@ -178,7 +213,7 @@ export default async function Home() {
                   <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest">
                     <span className="h-2 w-2 rounded-full bg-primary pulse-dot" /> {p.available ? "Available now" : "Currently busy"}
                   </p>
-                  <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--muted)" }}>IT support · Uttara University</p>
+                  <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--muted)" }}>Remote · Worldwide</p>
                 </div>
               </div>
             </div>
@@ -200,15 +235,16 @@ export default async function Home() {
         <section className="px-4 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display uppercase leading-[1.02] text-4xl sm:text-6xl lg:text-7xl max-w-5xl" style={{ color: "var(--text)" }}>
-              A slow network stops a whole office.{" "}
-              <span style={{ color: "var(--muted)" }}>My job is making sure</span>{" "}
-              <span className="font-script normal-case text-primary inline-block -rotate-1 text-5xl sm:text-7xl lg:text-8xl">it never does.</span>
+              Clicks are easy to measure.{" "}
+              <span style={{ color: "var(--muted)" }}>What happens after the click is where things</span>{" "}
+              <span className="font-script normal-case text-primary inline-block -rotate-1 text-5xl sm:text-7xl lg:text-8xl">get complicated.</span>
             </p>
             <div className="mt-10 grid gap-8 lg:grid-cols-12">
               <p className="leading-relaxed lg:col-span-5" style={{ color: "var(--muted)" }}>
-                From a single PC that will not print to a campus network that must stay up during
-                classes and exams — I look after the systems people depend on every day, and the
-                people who depend on them.
+                I help businesses set up accurate tracking systems so they can understand
+                conversions, revenue and marketing performance — and spend their ad budget with
+                confidence.{" "}
+                <a href="#about" className="font-bold text-primary hover:underline">Learn more →</a>
               </p>
               <div className="grid gap-0 sm:grid-cols-3 lg:col-span-7">
                 {principles.map(([num, title, text]) => (
@@ -226,20 +262,24 @@ export default async function Home() {
         <section id="about" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-12">
             <div className="relative lg:col-span-5">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10" style={{ background: "var(--surface)" }}>
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 p-6 sm:p-8" style={{ background: "var(--surface)" }}>
                 <div aria-hidden className="dot-grid absolute inset-0 opacity-60" />
                 <div aria-hidden className="absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-35 blur-3xl" style={{ background: "var(--secondary)" }} />
-                {p.photo && (
+                {p.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.photo} alt={p.name} className="relative mx-auto aspect-[4/5] w-full object-cover object-top" />
+                  <img src={p.photo} alt={p.name} className="relative mx-auto aspect-[4/5] w-full rounded-[1.5rem] object-cover object-top" />
+                ) : (
+                  <div className="relative py-10">
+                    <TrackingPanel />
+                  </div>
                 )}
-                <span className="absolute bottom-5 left-5 rounded-full bg-primary px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-black">
-                  {p.title.split("|")[0].trim()}
+                <span className="relative mt-6 inline-block rounded-full bg-primary px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-black">
+                  {p.title}
                 </span>
               </div>
             </div>
             <div className="lg:col-span-7">
-              <SectionHeading eyebrow="About me" plain="IT support with a" script="human touch" />
+              <SectionHeading eyebrow="About me" plain="I'm ZiHaD. I work where advertising" script="meets data" />
               <p className="mt-7 max-w-2xl leading-relaxed" style={{ color: "var(--muted)" }}>{db.about.text}</p>
               {p.objective && <p className="mt-4 max-w-2xl leading-relaxed" style={{ color: "var(--muted)" }}>{p.objective}</p>}
               <div className="mt-7 flex flex-wrap gap-2">
@@ -257,16 +297,14 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
-              {db.about.stats.length > 0 && (
-                <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  {db.about.stats.map((s) => (
-                    <div key={s.id} className="rounded-3xl border border-white/10 p-5" style={{ background: "var(--surface)" }}>
-                      <p className="font-display text-4xl text-primary">{s.value}{s.suffix}</p>
-                      <p className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{s.label}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="mt-9 flex flex-wrap gap-3.5">
+                <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-extrabold text-black transition hover:brightness-110 hover:-translate-y-0.5">
+                  Book a Call <span aria-hidden>↗</span>
+                </a>
+                <a href="#services" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold transition hover:border-primary hover:text-primary">
+                  See Services
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -274,9 +312,10 @@ export default async function Home() {
         <section id="services" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto max-w-[1400px]">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading eyebrow="Services" plain="What I" script="do best" />
+              <SectionHeading eyebrow="Services" plain="Tracking that" script="tells the truth" />
               <p className="max-w-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Hover a service to see more. These are the areas I handle every day at Uttara University.
+                Hover a service to see what is included. Every setup is tested end to end and
+                documented before handover.
               </p>
             </div>
             <div className="mt-14 border-t border-white/10">
@@ -298,9 +337,9 @@ export default async function Home() {
         <section id="work" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto max-w-[1400px]">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading eyebrow="Selected work" plain="Real projects." script="real systems." />
+              <SectionHeading eyebrow="Selected work" plain="Real projects." script="real implementations." />
               <p className="max-w-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Networks, servers and security setups I have designed, built and kept running.
+                A few tracking implementations I have delivered. Client names are kept private.
               </p>
             </div>
             <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -309,8 +348,8 @@ export default async function Home() {
                   <div className="relative border-b border-white/10 p-5 font-mono text-xs" style={{ background: "color-mix(in srgb, var(--bg) 72%, transparent)" }}>
                     <div aria-hidden className="dot-grid absolute inset-0 opacity-40" />
                     <div className="relative space-y-2" style={{ color: "var(--muted)" }}>
-                      <p className="flex justify-between"><span>$ system --check</span><span className="text-primary">● online</span></p>
-                      <p className="flex justify-between"><span>category</span><span style={{ color: "var(--text)" }}>{pr.category || "IT Project"}</span></p>
+                      <p className="flex justify-between"><span>event · purchase</span><span className="text-primary">● fired</span></p>
+                      <p className="flex justify-between"><span>client</span><span style={{ color: "var(--text)" }}>{pr.category}</span></p>
                       <p className="flex justify-between"><span>project</span><span style={{ color: "var(--text)" }}>{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span></p>
                       <p className="flex justify-between"><span>status</span><span className="rounded-full bg-primary px-2.5 py-0.5 font-sans text-[10px] font-extrabold uppercase tracking-wider text-black">Delivered</span></p>
                     </div>
@@ -328,7 +367,7 @@ export default async function Home() {
                     )}
                     {(pr.liveUrl || pr.githubUrl) && (
                       <div className="mt-6 flex gap-5 text-sm font-extrabold">
-                        {pr.liveUrl && <a href={pr.liveUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">View project ↗</a>}
+                        {pr.liveUrl && <a href={pr.liveUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">View case study ↗</a>}
                         {pr.githubUrl && <a href={pr.githubUrl} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">GitHub ↗</a>}
                       </div>
                     )}
@@ -340,32 +379,40 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="experience" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
+        <section id="skills" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <SectionHeading eyebrow="Career" plain="Experience &" script="education" />
-              <div className="mt-12 space-y-5">
-                {exps.map((e) => (
-                  <article key={e.id} className="rounded-[1.75rem] border border-white/10 p-6 sm:p-8 transition hover:border-primary/50" style={{ background: "var(--surface)" }}>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="font-display uppercase text-2xl sm:text-3xl" style={{ color: "var(--text)" }}>{e.jobTitle}</h3>
-                      {e.isCurrent && <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-black">Current</span>}
-                    </div>
-                    <p className="mt-1.5 font-bold text-primary">{e.company}</p>
-                    <p className="mt-3 leading-relaxed" style={{ color: "var(--muted)" }}>{e.description}</p>
-                  </article>
+              <SectionHeading eyebrow="Profiles" plain="Find me" script="online" />
+              <div className="mt-12 grid gap-4 sm:grid-cols-2">
+                {socials.map((s) => (
+                  <a key={s.id} href={s.url} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-[1.5rem] border border-white/10 p-5 transition hover:border-primary/60" style={{ background: "var(--surface)" }}>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-display text-lg uppercase text-black">
+                      {s.platform.slice(0, 1)}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-extrabold" style={{ color: "var(--text)" }}>{s.platform}</span>
+                      <span className="block truncate text-sm" style={{ color: "var(--muted)" }}>ZiHaD · {s.platform}</span>
+                    </span>
+                    <span className="ml-auto font-bold text-primary" aria-hidden>↗</span>
+                  </a>
                 ))}
-                {edus.map((e) => (
-                  <article key={e.id} className="rounded-[1.75rem] border border-white/10 p-6 sm:p-8 transition hover:border-primary/50" style={{ background: "var(--surface)" }}>
-                    <h3 className="font-display uppercase text-2xl sm:text-3xl" style={{ color: "var(--text)" }}>{e.degree}</h3>
-                    <p className="mt-1.5 font-bold text-primary">{e.institution}{e.subject ? ` · ${e.subject}` : ""}</p>
-                    <p className="mt-3 leading-relaxed" style={{ color: "var(--muted)" }}>{e.description}</p>
-                  </article>
-                ))}
+              </div>
+              <div className="mt-10 rounded-[1.75rem] border border-white/10 p-7 sm:p-9" style={{ background: "var(--surface)" }}>
+                <Eyebrow>YouTube</Eyebrow>
+                <h3 className="font-display uppercase leading-tight mt-3 text-3xl sm:text-4xl" style={{ color: "var(--text)" }}>
+                  I share what <span className="font-script normal-case text-primary">I learn</span>
+                </h3>
+                <p className="mt-3 leading-relaxed" style={{ color: "var(--muted)" }}>
+                  Practical tutorials and insights about Google Ads, GTM, GA4, conversion tracking
+                  and analytics.
+                </p>
+                <a href={socials.find((s) => s.platform === "YouTube")?.url || "#contact"} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-black transition hover:brightness-110">
+                  Visit My YouTube Channel <span aria-hidden>↗</span>
+                </a>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <SectionHeading eyebrow="Skills" plain="Technical" script="toolkit" />
+              <SectionHeading eyebrow="Skills" plain="Tracking" script="toolkit" />
               <div className="mt-12 space-y-3">
                 {skills.slice(0, 10).map((s) => (
                   <div key={s.id} className="rounded-3xl border border-white/10 p-5" style={{ background: "var(--surface)" }}>
@@ -380,54 +427,7 @@ export default async function Home() {
                   </div>
                 ))}
               </div>
-              {skills.length > 10 && (
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {skills.slice(10).map((s) => (
-                    <span key={s.id} className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-bold">{s.name}</span>
-                  ))}
-                </div>
-              )}
             </div>
-          </div>
-        </section>
-
-        <section id="certifications" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-[1400px]">
-            <SectionHeading eyebrow="Certifications" plain="Trained &" script="certified" />
-            {certs.length === 0 ? (
-              <p className="mt-10" style={{ color: "var(--muted)" }}>No certifications added yet.</p>
-            ) : (
-              <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {certs.map((c) => (
-                  <article key={c.id} className="rounded-[1.75rem] border border-white/10 p-7 transition hover:border-primary/60 hover:-translate-y-1" style={{ background: "var(--surface)" }}>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-xl font-black text-black">✓</span>
-                    <h3 className="mt-5 text-xl font-extrabold leading-snug" style={{ color: "var(--text)" }}>{c.name}</h3>
-                    <p className="mt-1.5 font-semibold text-primary">{c.organization}</p>
-                    {c.issueDate && <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{c.issueDate}</p>}
-                    {c.verifyUrl && <a href={c.verifyUrl} target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-extrabold text-primary hover:underline">Verify certificate ↗</a>}
-                  </article>
-                ))}
-              </div>
-            )}
-            {tests.length > 0 && (
-              <>
-                <div className="mt-24">
-                  <SectionHeading eyebrow="Testimonials" plain="What people" script="say" />
-                </div>
-                <div className="mt-12 grid gap-6 md:grid-cols-2">
-                  {tests.map((t) => (
-                    <figure key={t.id} className="rounded-[1.75rem] border border-white/10 p-7 sm:p-9" style={{ background: "var(--surface)" }}>
-                      <p className="text-primary tracking-[0.3em]" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(Math.max(0, Math.min(5, t.rating)))}</p>
-                      <blockquote className="mt-4 text-lg leading-relaxed" style={{ color: "var(--text)" }}>&ldquo;{t.review}&rdquo;</blockquote>
-                      <figcaption className="mt-6">
-                        <p className="font-extrabold" style={{ color: "var(--text)" }}>{t.name}</p>
-                        <p className="text-sm font-semibold text-primary">{t.designation}</p>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
         </section>
 
@@ -435,13 +435,12 @@ export default async function Home() {
           <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-32">
-                <SectionHeading eyebrow="My process" plain="How I handle" script="support" />
+                <SectionHeading eyebrow="My process" plain="How I work" script="with clients" />
                 <p className="mt-6 max-w-md leading-relaxed" style={{ color: "var(--muted)" }}>
-                  A simple, transparent process — so you always know what is happening with your
-                  request, and when it will be solved.
+                  A simple and transparent process to get your tracking right.
                 </p>
                 <a href="#contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-extrabold text-black transition hover:brightness-110 hover:-translate-y-0.5">
-                  Start a request <span aria-hidden>↗</span>
+                  Get a Free Tracking Audit <span aria-hidden>↗</span>
                 </a>
               </div>
             </div>
@@ -465,23 +464,45 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="blog" className="border-t border-white/10 px-4 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading eyebrow="Blog & resources" plain="Guides &" script="notes" />
+              <p className="max-w-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                Guides and notes on tracking, analytics and Google Ads.
+              </p>
+            </div>
+            <div className="mt-14 rounded-[2rem] border border-dashed border-white/15 px-6 py-16 text-center" style={{ background: "var(--surface)" }}>
+              <p className="font-display uppercase text-3xl sm:text-4xl" style={{ color: "var(--text)" }}>
+                New articles are <span className="font-script normal-case text-primary">on the way</span>
+              </p>
+              <p className="mx-auto mt-4 max-w-md leading-relaxed" style={{ color: "var(--muted)" }}>
+                Until then, my tracking tutorials are on YouTube.
+              </p>
+              <a href={socials.find((s) => s.platform === "YouTube")?.url || "#contact"} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-extrabold text-black transition hover:brightness-110">
+                Watch on YouTube <span aria-hidden>↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="px-4 pb-24 sm:px-8 lg:pb-32">
           <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-white/10 px-6 py-16 text-center sm:px-12 lg:py-24" style={{ background: "var(--surface)" }}>
             <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full opacity-35 blur-3xl" style={{ background: "var(--secondary)" }} />
             <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full opacity-25 blur-3xl" style={{ background: "var(--primary)" }} />
             <div className="relative">
               <p className="font-display uppercase leading-[0.95] text-5xl sm:text-7xl" style={{ color: "var(--text)" }}>
-                Something not working?
+                Something isn&apos;t tracking?
                 <br />
-                <span className="font-script normal-case text-primary inline-block -rotate-1 text-6xl sm:text-8xl">let&apos;s fix it.</span>
+                <span className="font-script normal-case text-primary inline-block -rotate-1 text-6xl sm:text-8xl">let&apos;s find out why.</span>
               </p>
               <p className="mx-auto mt-6 max-w-xl leading-relaxed" style={{ color: "var(--muted)" }}>
-                Tell me what is broken — network, server, PC, printer or account — and I will
-                suggest the best way forward.
+                Tell me what you are trying to measure and what is currently not working. I will
+                take a look and suggest the best way forward.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3.5">
                 <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-extrabold text-black transition hover:brightness-110 hover:-translate-y-0.5">
-                  Contact Me <span aria-hidden>↗</span>
+                  Get a Free Tracking Audit <span aria-hidden>↗</span>
                 </a>
                 <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-4 font-bold transition hover:border-primary hover:text-primary">
                   See My Work
@@ -496,14 +517,11 @@ export default async function Home() {
             <div className="lg:col-span-5">
               <SectionHeading eyebrow="Contact" plain="Let's work" script="together" />
               <p className="mt-6 max-w-md leading-relaxed" style={{ color: "var(--muted)" }}>
-                Tell me about your problem or project. I will get back to you as soon as possible.
+                Tell me about your project and what you want to measure. I reply personally within
+                one business day.
               </p>
               <ul className="mt-10 space-y-5">
-                {[
-                  ["◎", "Location", p.location],
-                  ["✉", "Email", p.email],
-                  ["☎", "Phone", p.phone],
-                ].map(([icon, label, value]) => (
+                {contactRows.map(([icon, label, value]) => (
                   <li key={label} className="flex items-start gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 font-bold text-primary" style={{ background: "var(--surface)" }}>{icon}</span>
                     <span>
@@ -515,7 +533,7 @@ export default async function Home() {
                 <li className="flex items-center gap-3 pt-1">
                   <span className="h-2.5 w-2.5 rounded-full bg-primary pulse-dot" />
                   <span className="font-semibold" style={{ color: "var(--muted)" }}>
-                    {p.available ? "Available now for IT support" : "Currently busy — leave a message"}
+                    {p.available ? "Available for remote work worldwide" : "Currently busy — leave a message"}
                   </span>
                 </li>
               </ul>
@@ -541,9 +559,10 @@ export default async function Home() {
       <footer className="relative overflow-hidden border-t border-white/10 px-4 pt-16 sm:px-8">
         <div className="mx-auto grid max-w-[1400px] gap-10 pb-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-display text-2xl uppercase" style={{ color: "var(--text)" }}>Ashikur<span className="text-primary">.</span></p>
+            <p className="font-display text-2xl uppercase" style={{ color: "var(--text)" }}>ZiHaD<span className="text-primary">.</span></p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              {p.title}. Keeping networks, servers and users running smoothly.
+              {p.title}. Reliable Google Ads, GTM, GA4 and server-side tracking — based in
+              Bangladesh, working worldwide.
             </p>
           </div>
           <nav aria-label="Quick links">
@@ -563,12 +582,12 @@ export default async function Home() {
             </ul>
           </div>
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-primary">Get in touch</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-primary">Book a call</p>
             <p className="mt-4 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              Need IT support or a network fixed? Send a message and I will reply soon.
+              Prefer a call? Tell me what you want to measure and we will find a time.
             </p>
             <a href="#contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-extrabold text-black transition hover:brightness-110">
-              Let&apos;s Talk <span aria-hidden>↗</span>
+              Book a Call <span aria-hidden>↗</span>
             </a>
           </div>
         </div>
@@ -576,7 +595,7 @@ export default async function Home() {
           <span>{db.settings.footerText}</span>
           <a href="#home" className="font-bold text-primary hover:underline">Back to top ↑</a>
         </div>
-        <div aria-hidden className="giant-wordmark font-display text-center uppercase">Ashikur</div>
+        <div aria-hidden className="giant-wordmark font-display text-center uppercase">ZiHaD</div>
       </footer>
     </div>
   );

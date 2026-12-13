@@ -20,7 +20,7 @@
     "tailwindcss": "^3.4.10",
     "typescript": "^5.5.4"
   },
-  "name": "ashikur-new-website",
+  "name": "zihad-tracking-website",
   "private": true,
   "scripts": {
     "build": "next build",

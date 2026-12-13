@@ -1,558 +1,379 @@
 {
   "profile": {
-    "name": "Md. Ashikur Rahman",
-    "title": "Assistant IT Officer | IT Support & Network Specialist",
-    "email": "ashik.rpir1@gmail.com",
-    "phone": "+8801586361746",
-    "location": "216 Shamim Complex, Sataish Road, Gazipura, Tongi",
-    "photo": "https://i.ibb.co/JRCLnJmF/Pi7-passport.jpg",
-    "resumeUrl": "https://drive.google.com/file/d/1xec_NuJ4TGgVxlCMdtFhKl6wyi_qph3S/view?usp=sharing",
-    "bio": "I am Md. Ashikur Rahman, Assistant IT Officer at Uttara University. I provide IT Support, Technical Support and User Support, and I handle Networking Troubleshooting and Device Configuration — including Windows Server, Active Directory, MikroTik, VPN, Routing & Switching, LAN/WAN, Cyber Security, Firewall, Office365, Virtualization and Remote Support — to keep the university's IT services running smoothly every day.",
-    "objective": "To provide fast, reliable IT support at Uttara University and keep its network, devices and users running smoothly.",
+    "name": "ZiHaD",
+    "title": "Google Ads & Tracking Specialist",
+    "email": "hello@example.com",
+    "phone": "",
+    "location": "Bangladesh",
+    "photo": "",
+    "resumeUrl": "",
+    "bio": "I'm ZiHaD, a PPC and conversion tracking specialist based in Bangladesh. I help businesses build reliable Google Ads, Google Tag Manager, GA4 and server-side tracking systems so they can see what is really converting and make better marketing decisions.",
+    "objective": "Available for remote work worldwide. I reply personally within one business day.",
     "available": true
   },
   "hero": {
-    "badge": "Assistant IT Officer — Uttara University",
+    "badge": "PPC & Conversion Tracking Specialist",
     "typedLines": [
-      "Assistant IT Officer",
-      "IT Support Specialist",
-      "Technical Support Specialist",
-      "Networking Troubleshooting Expert"
+      "Google Ads Tracking",
+      "Google Tag Manager",
+      "GA4 Analytics",
+      "Server-Side Tracking"
     ],
-    "tagline": "IT Support, User Support & Networking — Solved Fast, Right at Your Desk."
+    "tagline": "I help businesses build reliable Google Ads, GTM, GA4 and server-side tracking systems so they can understand what is actually converting and make better marketing decisions."
   },
   "about": {
     "heading": "About Me",
-    "text": "I am Md. Ashikur Rahman, Assistant IT Officer at Uttara University. I work every day on IT Support, Technical Support and User Support, plus Networking Troubleshooting and Device Configuration — Windows Server, Active Directory, MikroTik, VPN, Routing & Switching, LAN/WAN, Cyber Security, Firewall, Office365, Virtualization and Remote Support.",
+    "text": "I'm ZiHaD. I work where advertising meets data. My job is to make sure businesses can see what happens after someone clicks an ad. I set up Google Tag Manager, GA4, Google Ads conversion tracking, Meta Conversion API and server-side tracking, so the numbers in your ad accounts reflect what really happened on your site. I also teach tracking and share practical tutorials on YouTube.",
     "focusAreas": [
-      "Networking",
-      "Windows Server",
-      "Linux",
-      "Cisco",
-      "MikroTik",
-      "DHCP",
-      "DNS",
-      "VPN",
-      "Firewall",
-      "LAN/WAN",
-      "Cyber Security",
-      "Routing",
-      "Switching",
-      "Virtualization",
-      "Active Directory",
-      "Office365",
-      "VoIP",
-      "Mail Server",
-      "Technical Support"
+      "Google Tag Manager",
+      "GA4 Analytics",
+      "Google Ads Tracking",
+      "Meta Conversion API",
+      "Server-Side Tracking",
+      "Ecommerce Tracking",
+      "Enhanced Conversions",
+      "Shopify",
+      "WooCommerce",
+      "Consent Mode",
+      "dataLayer"
     ],
     "stats": [
       {
         "id": "s1",
-        "label": "Projects Completed",
-        "value": 10,
-        "suffix": "+"
+        "label": "Services Offered",
+        "value": 6,
+        "suffix": ""
       },
       {
         "id": "s2",
-        "label": "Client Satisfaction",
-        "value": 98,
-        "suffix": "%"
+        "label": "Core Tools",
+        "value": 10,
+        "suffix": ""
       },
       {
         "id": "s3",
-        "label": "Training Hours",
-        "value": 480,
-        "suffix": "+"
+        "label": "Process Steps",
+        "value": 5,
+        "suffix": ""
       },
       {
         "id": "s4",
-        "label": "Years Experience",
-        "value": 2,
-        "suffix": "+"
+        "label": "Platforms Connected",
+        "value": 4,
+        "suffix": ""
       }
     ]
   },
   "services": [
     {
       "id": "svc1",
-      "icon": "network",
-      "title": "Networking Troubleshooting",
+      "icon": "target",
+      "title": "Google Ads Conversion Tracking",
       "visible": true,
       "sortOrder": 1,
-      "description": "Fast diagnosis and fixing of LAN/WAN, Wi-Fi, internet, DNS/DHCP, IP and connectivity problems for users and offices."
+      "description": "Track purchases, leads, calls and form submissions accurately, so Smart Bidding learns from real customers instead of guesses. Included: purchase and lead conversions, call and form tracking, Enhanced Conversions, offline conversion import, and consent-aware setup."
     },
     {
       "id": "svc2",
-      "icon": "server",
-      "title": "Server Administration",
+      "icon": "tag",
+      "title": "Google Tag Manager",
       "visible": true,
       "sortOrder": 2,
-      "description": "Comprehensive Windows Server management, Active Directory Domain Services, Domain Controllers, DNS, DHCP, and GPO policies."
+      "description": "A clean, well-organised GTM container that your whole team can understand and maintain. Included: container setup, dataLayer planning, triggers and variables, clear naming conventions, and handover documentation."
     },
     {
       "id": "svc3",
-      "icon": "shield",
-      "title": "Firewall & Security",
+      "icon": "chart",
+      "title": "Google Analytics 4",
       "visible": true,
       "sortOrder": 3,
-      "description": "Advanced MikroTik firewall configurations, traffic bandwidth shaping, intrusion defense, and cyber security protocols."
+      "description": "GA4 configured around the actions that matter to your business, not just pageviews. Included: key events, custom dimensions, cross-domain measurement, and reports you can actually read."
     },
     {
       "id": "svc4",
-      "icon": "lock",
-      "title": "VPN Deployment",
+      "icon": "server",
+      "title": "Server-Side Tracking",
       "visible": true,
       "sortOrder": 4,
-      "description": "Configuring secure Site-to-Site and Client-to-Site encrypted VPN tunnels for seamless and safe remote workforce operations."
+      "description": "More durable, privacy-aware measurement that survives browser restrictions and ad blockers. Included: GTM server container on a first-party subdomain, event forwarding to GA4, Google Ads and Meta, and deduplication."
     },
     {
       "id": "svc5",
-      "icon": "headset",
-      "title": "IT Support & User Support",
+      "icon": "share",
+      "title": "Meta Conversion API",
       "visible": true,
       "sortOrder": 5,
-      "description": "End-to-end on-site and remote technical support and user support — helping teachers, officers and students solve PC, software, email and account problems quickly."
+      "description": "Send reliable server events to Meta alongside the Pixel, with proper matching. Included: Pixel plus CAPI setup, deduplication with event IDs, improved event matching, and domain verification."
     },
     {
       "id": "svc6",
-      "icon": "cloud",
-      "title": "Device Configuration",
+      "icon": "cart",
+      "title": "Ecommerce Tracking",
       "visible": true,
       "sortOrder": 6,
-      "description": "Complete setup and configuration of PCs, laptops, printers, IP cameras, routers, switches and Wi-Fi access points — including Windows installation, drivers and network settings."
+      "description": "Full funnel ecommerce measurement for Shopify and WooCommerce stores. Included: view_item, add_to_cart, begin_checkout and purchase events with correct values, currency and item data."
     }
   ],
   "skills": [
     {
       "id": "sk1",
-      "name": "Networking",
+      "name": "Google Tag Manager",
       "visible": true,
-      "category": "Network",
+      "category": "Tracking",
       "sortOrder": 1,
       "percentage": 95
     },
     {
       "id": "sk2",
-      "name": "Windows Server",
+      "name": "GA4 Analytics",
       "visible": true,
-      "category": "Server",
+      "category": "Analytics",
       "sortOrder": 2,
-      "percentage": 92
-    },
-    {
-      "id": "sk3",
-      "name": "MikroTik",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 3,
       "percentage": 93
     },
     {
-      "id": "sk4",
-      "name": "Active Directory",
+      "id": "sk3",
+      "name": "Google Ads Tracking",
       "visible": true,
-      "category": "Server",
+      "category": "Advertising",
+      "sortOrder": 3,
+      "percentage": 94
+    },
+    {
+      "id": "sk4",
+      "name": "Meta Conversion API",
+      "visible": true,
+      "category": "Advertising",
       "sortOrder": 4,
       "percentage": 90
     },
     {
       "id": "sk5",
-      "name": "Cyber Security",
+      "name": "Server-Side Tracking",
       "visible": true,
-      "category": "Security",
+      "category": "Tracking",
       "sortOrder": 5,
-      "percentage": 88
+      "percentage": 89
     },
     {
       "id": "sk6",
-      "name": "Firewall",
+      "name": "Ecommerce Tracking",
       "visible": true,
-      "category": "Security",
+      "category": "Ecommerce",
       "sortOrder": 6,
-      "percentage": 90
+      "percentage": 92
     },
     {
       "id": "sk7",
-      "name": "VPN",
+      "name": "Enhanced Conversions",
       "visible": true,
-      "category": "Network",
+      "category": "Advertising",
       "sortOrder": 7,
-      "percentage": 91
+      "percentage": 90
     },
     {
       "id": "sk8",
-      "name": "Linux",
+      "name": "Shopify",
       "visible": true,
-      "category": "Server",
+      "category": "Platforms",
       "sortOrder": 8,
-      "percentage": 82
-    },
-    {
-      "id": "sk9",
-      "name": "Cisco",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 9,
-      "percentage": 85
-    },
-    {
-      "id": "sk10",
-      "name": "DHCP",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 10,
-      "percentage": 92
-    },
-    {
-      "id": "sk11",
-      "name": "DNS",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 11,
-      "percentage": 92
-    },
-    {
-      "id": "sk12",
-      "name": "LAN/WAN",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 12,
-      "percentage": 94
-    },
-    {
-      "id": "sk13",
-      "name": "Routing",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 13,
-      "percentage": 90
-    },
-    {
-      "id": "sk14",
-      "name": "Switching",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 14,
-      "percentage": 90
-    },
-    {
-      "id": "sk15",
-      "name": "Virtualization",
-      "visible": true,
-      "category": "Server",
-      "sortOrder": 15,
-      "percentage": 84
-    },
-    {
-      "id": "sk16",
-      "name": "Office365",
-      "visible": true,
-      "category": "Cloud",
-      "sortOrder": 16,
-      "percentage": 86
-    },
-    {
-      "id": "sk17",
-      "name": "VoIP",
-      "visible": true,
-      "category": "Network",
-      "sortOrder": 17,
-      "percentage": 85
-    },
-    {
-      "id": "sk18",
-      "name": "Mail Server",
-      "visible": true,
-      "category": "Server",
-      "sortOrder": 18,
       "percentage": 88
     },
     {
-      "id": "sk19",
-      "name": "Technical Support",
+      "id": "sk9",
+      "name": "WooCommerce",
       "visible": true,
-      "category": "Support",
-      "sortOrder": 19,
-      "percentage": 95
-    }
-  ],
-  "experiences": [
-    {
-      "id": "exp1",
-      "company": "Uttara University",
-      "endDate": "",
-      "visible": true,
-      "jobTitle": "Assistant IT Officer",
-      "isCurrent": true,
-      "sortOrder": 1,
-      "startDate": "",
-      "description": "Providing IT Support, Technical Support and User Support at Uttara University — networking troubleshooting, device configuration, PC/printer setup, user accounts, email and internet problem-solving for faculty, officers and students."
+      "category": "Platforms",
+      "sortOrder": 9,
+      "percentage": 87
     },
     {
-      "id": "experiences-1797086274749",
-      "company": "APS Knit Composite LTD.",
-      "endDate": "14-09-2025",
+      "id": "sk10",
+      "name": "Consent Mode",
       "visible": true,
-      "jobTitle": "IT & Payroll Executive ",
-      "isCurrent": false,
-      "sortOrder": 3,
-      "startDate": "01-08-2025",
-      "description": "Provide end-user IT support for desktops, laptops, printers, scanners, and other office devices.\nInstall, configure, and troubleshoot Windows operating systems and business applications.\nMonitor and maintain LAN, internet connectivity, and network devices.\nTroubleshoot hardware, software, printer, and network-related issues.\nProvide on-site and remote technical support to users.\nManage and support biometric attendance systems and employee attendance data.\nOperate and maintain payroll and HR-related software, including attendance and payroll data processing.\nPrepare, verify, and process employee attendance and payroll-related data.\nMaintain IT asset inventory, employee records, and technical documentation.\nCoordinate with HR, management, and vendors regarding IT, attendance, and payroll-related issues.\nEnsure smooth day-to-day operation of IT infrastructure and payroll/attendance systems."
-    },
-    {
-      "id": "exp2",
-      "company": "System Maintenance & IT Support",
-      "endDate": "",
-      "visible": true,
-      "jobTitle": "ICT Lab Assistant",
-      "isCurrent": false,
-      "sortOrder": 3,
-      "startDate": "",
-      "description": "Hands-on experience in Windows installation, PC maintenance, network cabling, IP camera setup, internet troubleshooting, and remote support."
+      "category": "Privacy",
+      "sortOrder": 10,
+      "percentage": 85
     }
   ],
-  "education": [
-    {
-      "id": "edu1",
-      "degree": "Professional Training",
-      "subject": "Network & System Administration",
-      "visible": true,
-      "sortOrder": 1,
-      "description": "Rigorous professional IT training focusing on Cisco networking, Microsoft Windows Server administration, and enterprise security.",
-      "institution": "IsDB-BISEW IT Scholarship Programme",
-      "passingYear": ""
-    },
-    {
-      "id": "edu2",
-      "degree": "Diploma in Engineering",
-      "subject": "Computer Science & Engineering",
-      "visible": true,
-      "sortOrder": 2,
-      "description": "4-year comprehensive diploma program covering computer science, network engineering, data structures, and system architecture.",
-      "institution": "Rangpur Polytechnic Institute",
-      "passingYear": ""
-    }
-  ],
+  "experiences": [],
+  "education": [],
   "projects": [
     {
       "id": "prj1",
-      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop",
-      "title": "Enterprise Mail Server Deployment",
-      "liveUrl": "https://ashikurashik.github.io/Email-Server/",
-      "category": "Server",
+      "image": "",
+      "title": "Ecommerce Tracking Setup",
+      "liveUrl": "",
+      "category": "Ecommerce brand, UK",
       "featured": true,
-      "githubUrl": "https://github.com/ashikurashik/Email-Server",
+      "githubUrl": "",
       "published": true,
       "sortOrder": 1,
-      "description": "Complete setup and configuration of a secure enterprise mail server including SMTP, IMAP/POP3, Webmail access, and essential DNS security records (MX, SPF, DKIM, DMARC).",
+      "description": "GA4 ecommerce events, Google Ads purchase conversions and Meta events set up through GTM, so every order reaches each platform with the right value.",
       "technologies": [
-        "Mail Server",
-        "DNS",
-        "Windows Server",
-        "Networking"
+        "GA4",
+        "GTM",
+        "Google Ads",
+        "Meta CAPI"
       ]
     },
     {
       "id": "prj2",
-      "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop",
-      "title": "End-to-End Enterprise Network Architecture",
-      "liveUrl": "https://ashikurashik.github.io/End-to-End/",
-      "category": "Networking",
+      "image": "",
+      "title": "Conversion Tracking Implementation",
+      "liveUrl": "",
+      "category": "Online education platform, Australia",
       "featured": true,
-      "githubUrl": "https://github.com/ashikurashik/End-to-End",
+      "githubUrl": "",
       "published": true,
       "sortOrder": 2,
-      "description": "Design and implementation of a scalable end-to-end network infrastructure featuring VLAN segmentation, Inter-VLAN routing, MikroTik security policies, and Active Directory integration.",
+      "description": "GTM and GA4 tracking for course purchases on a learning management site, so enrolments and revenue show up correctly in analytics and ad reporting.",
       "technologies": [
-        "Networking",
-        "MikroTik",
-        "Routing & Switching",
-        "Security"
+        "GTM",
+        "GA4",
+        "LMS"
       ]
     },
     {
       "id": "prj3",
-      "image": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=800&auto=format&fit=crop",
-      "title": "VoIP & IP Telephony System",
-      "liveUrl": "https://ashikurashik.github.io/VoIP/",
-      "category": "Networking",
+      "image": "",
+      "title": "Server-Side Tracking Setup",
+      "liveUrl": "",
+      "category": "Ecommerce brand, UK",
       "featured": true,
-      "githubUrl": "https://github.com/ashikurashik/VoIP",
+      "githubUrl": "",
       "published": true,
       "sortOrder": 3,
-      "description": "Deployment of an enterprise Voice over IP (VoIP) telephony solution using Asterisk/FreePBX, SIP trunking, internal extension routing, and automated call queues.",
+      "description": "A GTM server container on a first-party subdomain forwarding events to GA4, Google Ads and Meta for more durable, privacy-aware measurement.",
       "technologies": [
-        "VoIP",
-        "SIP",
-        "Asterisk",
-        "IP Telephony"
+        "GTM Server",
+        "GA4",
+        "Meta CAPI"
       ]
     },
     {
       "id": "prj4",
-      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop",
-      "title": "MikroTik Hotspot & Firewall Solution",
+      "image": "",
+      "title": "Lead Generation Tracking",
       "liveUrl": "",
-      "category": "Security",
+      "category": "Local service business, USA",
       "featured": false,
       "githubUrl": "",
       "published": true,
       "sortOrder": 4,
-      "description": "Bandwidth control, custom captive portal user management, and advanced stateful firewall security rule deployment.",
+      "description": "Call tracking and form submission conversions for Google Ads, so the business can see which campaigns produce real enquiries.",
       "technologies": [
-        "MikroTik",
-        "Firewall",
-        "Hotspot",
-        "VPN"
+        "Google Ads",
+        "GTM",
+        "Call Tracking"
       ]
     },
     {
       "id": "prj5",
-      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop",
-      "title": "Windows Server & Active Directory Lab",
+      "image": "",
+      "title": "Meta Conversion API Setup",
       "liveUrl": "",
-      "category": "Server",
+      "category": "Ecommerce brand, Canada",
       "featured": false,
       "githubUrl": "",
       "published": true,
       "sortOrder": 5,
-      "description": "Enterprise domain controller setup with Active Directory Domain Services, Group Policy Objects, and centralized DNS/DHCP services.",
+      "description": "Pixel and Conversion API running together with event deduplication, so Meta receives complete purchase data from the Shopify store.",
       "technologies": [
-        "Windows Server",
-        "Active Directory",
-        "DNS",
-        "DHCP"
+        "Meta CAPI",
+        "GTM Server",
+        "Shopify"
       ]
     },
     {
       "id": "prj6",
-      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop",
-      "title": "VPN Solution for Remote Workforce",
+      "image": "",
+      "title": "GA4 Analytics Implementation",
       "liveUrl": "",
-      "category": "Security",
+      "category": "SaaS company, Germany",
       "featured": false,
       "githubUrl": "",
       "published": true,
       "sortOrder": 6,
-      "description": "Encrypted IPsec / OpenVPN server architecture enabling remote employees to securely connect to corporate intranet resources.",
+      "description": "GA4 key events and cross-domain measurement across marketing site and app, giving one clear view of sign-ups and trials.",
       "technologies": [
-        "VPN",
-        "Security",
-        "Network Administration"
+        "GA4",
+        "GTM",
+        "Cross-domain"
       ]
     }
   ],
-  "certifications": [
-    {
-      "id": "certifications-1797086180651",
-      "name": "Network System Administration",
-      "image": "",
-      "visible": true,
-      "issueDate": "",
-      "sortOrder": 1,
-      "verifyUrl": "",
-      "credentialId": "",
-      "organization": "IsDB IT SCHOOLARSHIP "
-    }
-  ],
-  "testimonials": [
-    {
-      "id": "t1",
-      "name": "Engr. Rafiqul Islam",
-      "photo": "",
-      "rating": 5,
-      "review": "Md. Ashikur Rahman's network troubleshooting skills and MikroTik firewall configurations are top-notch. Highly reliable engineering expert.",
-      "visible": true,
-      "sortOrder": 1,
-      "designation": "Senior IT Manager"
-    },
-    {
-      "id": "t2",
-      "name": "Tanveer Ahmed",
-      "photo": "",
-      "rating": 5,
-      "review": "His thorough attention to detail during Windows Server and Active Directory deployment helped streamline our operational security immensely.",
-      "visible": true,
-      "sortOrder": 2,
-      "designation": "System Admin"
-    }
-  ],
+  "certifications": [],
+  "testimonials": [],
   "whyHire": [
     {
       "id": "w1",
       "icon": "briefcase",
-      "title": "Professionalism",
+      "title": "Freelancer on Fiverr and Upwork",
       "sortOrder": 1,
-      "description": "Unwavering commitment to industry standards, punctuality, and professional integrity."
+      "description": "Available for tracking projects and audits through freelance platforms."
     },
     {
       "id": "w2",
-      "icon": "check",
-      "title": "Reliability",
+      "icon": "graduation",
+      "title": "Instructor",
       "sortOrder": 2,
-      "description": "Ensuring 99.9% uptime and bulletproof system reliability during critical operations."
+      "description": "Teaching Google Ads and conversion tracking to marketers and business owners."
     },
     {
       "id": "w3",
-      "icon": "bolt",
-      "title": "Fast Troubleshooting",
+      "icon": "play",
+      "title": "Tracking tutorials on YouTube",
       "sortOrder": 3,
-      "description": "Rapid diagnosis and swift resolution of complex network, server, and system faults."
+      "description": "Practical, step-by-step tutorials on GTM, GA4 and conversion tracking."
     },
     {
       "id": "w4",
-      "icon": "shield",
-      "title": "Secure Infrastructure",
+      "icon": "globe",
+      "title": "Based in Bangladesh",
       "sortOrder": 4,
-      "description": "Implementing robust cyber security protocols and firewalls to safeguard data assets."
-    },
-    {
-      "id": "w5",
-      "icon": "graduation",
-      "title": "Continuous Learning",
-      "sortOrder": 5,
-      "description": "Staying ahead of the curve with modern enterprise technologies and security certifications."
+      "description": "Working remotely with clients worldwide."
     }
   ],
   "socialLinks": [
     {
       "id": "soc1",
-      "url": "https://github.com/ashikurashik",
-      "icon": "github",
+      "url": "https://www.fiverr.com",
+      "icon": "fiverr",
       "visible": true,
-      "platform": "GitHub",
+      "platform": "Fiverr",
       "sortOrder": 1
     },
     {
       "id": "soc2",
-      "url": "https://www.linkedin.com/in/ashikurashik1/",
-      "icon": "linkedin",
+      "url": "https://www.upwork.com",
+      "icon": "upwork",
       "visible": true,
-      "platform": "LinkedIn",
+      "platform": "Upwork",
       "sortOrder": 2
     },
     {
       "id": "soc3",
-      "url": "https://www.facebook.com/md.ashikur.rahman.509234",
-      "icon": "facebook",
+      "url": "https://www.youtube.com",
+      "icon": "youtube",
       "visible": true,
-      "platform": "Facebook",
+      "platform": "YouTube",
       "sortOrder": 3
     },
     {
       "id": "soc4",
-      "url": "https://t.me/MASHR20",
-      "icon": "telegram",
+      "url": "https://www.linkedin.com",
+      "icon": "linkedin",
       "visible": true,
-      "platform": "Telegram",
+      "platform": "LinkedIn",
       "sortOrder": 4
     },
     {
       "id": "soc5",
-      "url": "https://wa.me/8801586361746",
-      "icon": "whatsapp",
+      "url": "https://www.facebook.com",
+      "icon": "facebook",
       "visible": true,
-      "platform": "WhatsApp",
+      "platform": "Facebook",
       "sortOrder": 5
     }
   ],
@@ -580,50 +401,36 @@
     },
     {
       "id": "n4",
-      "href": "#skills",
-      "label": "Skills",
+      "href": "#work",
+      "label": "Work",
       "visible": true,
       "sortOrder": 4
     },
     {
       "id": "n5",
-      "href": "#experience",
-      "label": "Experience",
+      "href": "#process",
+      "label": "Process",
       "visible": true,
       "sortOrder": 5
     },
     {
       "id": "n6",
-      "href": "#projects",
-      "label": "Projects",
-      "visible": true,
-      "sortOrder": 6
-    },
-    {
-      "id": "n7",
-      "href": "#testimonials",
-      "label": "Testimonials",
-      "visible": true,
-      "sortOrder": 7
-    },
-    {
-      "id": "n8",
       "href": "#contact",
       "label": "Contact",
       "visible": true,
-      "sortOrder": 8
+      "sortOrder": 6
     }
   ],
   "settings": {
-    "siteName": "Md. Ashikur Rahman",
-    "seoTitle": "Md. Ashikur Rahman | Assistant IT Officer, Uttara University",
-    "seoDescription": "Md. Ashikur Rahman - Assistant IT Officer at Uttara University, specializing in IT Support, Technical Support, User Support, Networking Troubleshooting and Device Configuration.",
-    "ogImage": "https://i.ibb.co/JRCLnJmF/Pi7-passport.jpg",
+    "siteName": "ZiHaD",
+    "seoTitle": "ZiHaD – Google Ads & Tracking Specialist",
+    "seoDescription": "ZiHaD helps businesses build reliable Google Ads, Google Tag Manager, GA4, Meta Conversion API and server-side tracking systems so they can see what is really converting.",
+    "ogImage": "",
     "primaryColor": "#C6FF00",
     "secondaryColor": "#7C3AED",
     "accentColor": "#C6FF00",
-    "footerText": "© 2026 Md. Ashikur Rahman. All rights reserved.",
-    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233667.8223908687!2d90.25487225439408!3d23.780887456211754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+    "footerText": "© 2026 ZiHaD. All rights reserved.",
+    "mapEmbed": ""
   },
   "media": [],
   "theme": {

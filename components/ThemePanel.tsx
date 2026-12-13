@@ -216,7 +216,7 @@ export default function ThemePanel() {
               borderRadius: 999,
             }}
           >
-            ● Assistant IT Officer — Uttara University
+            ● PPC & Conversion Tracking Specialist
           </span>
           <h4 className="text-3xl font-extrabold mt-4" style={{ color: theme.text }}>
             Hello, I&apos;m{" "}
@@ -228,11 +228,11 @@ export default function ThemePanel() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Md. Ashikur Rahman
+              ZiHaD
             </span>
           </h4>
           <p className="mt-2 text-sm" style={{ color: theme.muted }}>
-            IT Support, User Support &amp; Networking — Solved Fast, Right at Your Desk.
+            I make your marketing data make sense — Google Ads, GTM, GA4 and server-side tracking.
           </p>
           <div className="flex flex-wrap gap-3 mt-5">
             <span
@@ -242,7 +242,7 @@ export default function ThemePanel() {
                 borderRadius: Math.min(theme.radius, 16),
               }}
             >
-              Download Resume
+              Get a Free Audit
             </span>
             <span
               className="px-5 py-2.5 font-semibold text-sm"
@@ -253,7 +253,7 @@ export default function ThemePanel() {
                 borderRadius: Math.min(theme.radius, 16),
               }}
             >
-              Hire Me
+              View My Work
             </span>
           </div>
           <div

@@ -90,7 +90,7 @@ export default function AdminDashboard() {
   return (
     <div className="flex min-h-screen w-full max-w-full overflow-x-hidden">
       <aside className="w-56 shrink-0 border-r border-white/10 p-4 space-y-1 hidden md:block">
-        <h1 className="font-bold text-white text-lg px-2 pb-3">Ashikur CMS</h1>
+        <h1 className="font-bold text-white text-lg px-2 pb-3">ZiHaD CMS</h1>
         {TABS.map((t) => (
           <button key={t} onClick={() => { setTab(t); setEditing(null); }} className={`block w-full text-left px-3 py-2 rounded-lg text-sm ${tab === t ? "bg-accent/20 text-accent font-bold" : "text-gray-300 hover:bg-white/5"}`}>
             {t}{t === "Messages" && unread > 0 ? ` (${unread})` : ""}

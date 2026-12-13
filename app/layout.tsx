@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: db.settings.seoTitle,
     description: db.settings.seoDescription,
-    openGraph: { title: db.settings.seoTitle, description: db.settings.seoDescription, images: [db.settings.ogImage], type: "website" },
+    openGraph: { title: db.settings.seoTitle, description: db.settings.seoDescription, images: db.settings.ogImage ? [db.settings.ogImage] : [], type: "website" },
     twitter: { card: "summary_large_image", title: db.settings.seoTitle, description: db.settings.seoDescription },
   };
 }

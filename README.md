@@ -1,16 +1,22 @@
-# Ashikur — New Website (lime-black portfolio + CMS)
+# ZiHaD — Google Ads & Tracking Specialist (lime-black portfolio + CMS)
 
-Separate new portfolio for **Md. Ashikur Rahman, Assistant IT Officer at Uttara
-University**. Next.js 14 + TypeScript + Tailwind. Design: near-black background,
-lime accent, purple glow, huge condensed headings with a handwritten script
-accent word, floating pill header, portrait disc with orbit ring and floating
-skill chips, tool marquee, numbered hover-lime service rows, project cards,
-process timeline, glow CTA, contact form, giant footer wordmark.
+Portfolio for **ZiHaD, PPC & Conversion Tracking Specialist** (based in
+Bangladesh, working remotely worldwide). Next.js 14 + TypeScript + Tailwind.
+Design: near-black background, lime accent, purple glow, huge condensed
+headings with a handwritten script accent word, floating pill header, hero
+tracking-dashboard panel with orbit ring and floating skill chips, tool
+marquee, numbered hover-lime service rows, project cards, profiles, process
+timeline, blog placeholder, glow CTA, contact form, giant footer wordmark.
 
-This site is independent from mdashikurrahman.vercel.app: same Supabase project
-and same admin login, but its own tables (`ashikur2_content`, `ashikur2_theme`,
-`ashikur2_messages`) and media bucket (`ashikur2-media`), so editing here never
-changes the old site.
+Content (services, projects, skills, profile, socials) is seeded from
+`lib/seed.ts` / `data/db.json` and fully editable in the admin panel.
+Placeholder contact email (`hello@example.com`) and profile links should be
+replaced with real ones in Admin → Profile / Social. Upload a real photo in
+Admin → Profile to replace the hero/about dashboard-panel fallback.
+
+This site uses its own tables (`ashikur2_content`, `ashikur2_theme`,
+`ashikur2_messages`) and media bucket (`ashikur2-media`) in the shared
+Supabase project, so editing here never changes other sites.
 
 ## Run locally
 
@@ -21,8 +27,8 @@ npm run build      # production build check
 npm start
 ```
 
-Without env vars it runs on the local JSON store (`data/db.json`, seeded from
-`lib/seed.ts` with Ashikur's real content). Admin first run: `/admin/setup`.
+Without env vars it runs on the local JSON store (`data/db.json`).
+Admin first run: `/admin/setup`.
 
 ## Deploy (Vercel + Supabase)
 
@@ -36,13 +42,12 @@ Without env vars it runs on the local JSON store (`data/db.json`, seeded from
    | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
    | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role key (server-only, never commit) |
    | `RESEND_API_KEY` | Resend API key for contact email notification |
-   | `CONTACT_NOTIFY_EMAIL` | `ashik.rpir1@gmail.com` |
-   | `NEXT_PUBLIC_SITE_URL` | `https://ashikur-it-officer.vercel.app` (sitemap/robots base) |
+   | `CONTACT_NOTIFY_EMAIL` | Inbox that receives contact-form emails |
+   | `NEXT_PUBLIC_SITE_URL` | `https://zihad-tracking.vercel.app` (sitemap/robots base) |
 
    Optional: `SUPABASE_URL` (alternative to the NEXT_PUBLIC one), `RESEND_FROM`,
    or SMTP vars (`SMTP_HOST/PORT/USER/PASS` — Gmail app password only).
-4. Deploy. Admin login at `/admin/login` uses the same email/password as the
-   old site (shared `admin_accounts`).
+4. Deploy. Admin login at `/admin/login`.
 
 ## Admin panel
 
