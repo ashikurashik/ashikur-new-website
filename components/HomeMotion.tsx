@@ -334,10 +334,36 @@ export function ProcessTimeline({ steps }: { steps: { title: string; description
   );
 }
 
-/* ---------- about visual: clip reveal + parallax cutout ---------- */
+/* ---------- about visual: clear vs pixel-dot photo slider (v6) ----------
+   Left of the lime divider = clear portrait ("CLEAR INSIGHT"),
+   right = same portrait redrawn as a purple->lime pixel-dot matrix
+   on canvas ("RAW DATA"). Divider sweeps 18%<->82% automatically
+   (~7s each way, ease-in-out); pointer drag sets it manually and
+   pauses the sweep for 4s. */
+const SLIDER_MIN = 18;
+const SLIDER_MAX = 82;
+const SLIDER_MS = 7000;
+
 export function AboutVisual({ photo, name, children }: { photo: string; name: string; children?: React.ReactNode }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.12);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const samplesRef = useRef<{ cols: number; rows: number; data: Uint8ClampedArray } | null>(null);
+  const [pixelFailed, setPixelFailed] = useState(false);
+  const [ariaSplit, setAriaSplit] = useState(55);
   const [offset, setOffset] = useState(0);
+
+  const splitRef = useRef(55);
+  const directionRef = useRef(1);
+  const startRef = useRef<number | null>(null);
+  const pausedUntilRef = useRef(0);
+  const draggingRef = useRef(false);
+
+  const applySplit = (pct: number) => {
+    splitRef.current = Math.min(96, Math.max(4, pct));
+    ref.current?.style.setProperty("--split", `${splitRef.current}%`);
+  };
+
+  /* gentle parallax on the photo stack (divider/chips stay put) */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
@@ -348,30 +374,224 @@ export function AboutVisual({ photo, name, children }: { photo: string; name: st
         if (!el) return;
         const r = el.getBoundingClientRect();
         const centerDelta = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        setOffset(Math.max(-20, Math.min(20, -centerDelta * 36)));
+        setOffset(Math.max(-14, Math.min(14, -centerDelta * 26)));
       });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [ref]);
+
+  /* pixel-dot matrix: sample the photo, redraw as dots */
+  useEffect(() => {
+    if (!photo) return;
+    let cancelled = false;
+    const drawDots = () => {
+      const canvas = canvasRef.current;
+      const s = samplesRef.current;
+      if (!canvas || !s) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const displayH = (ref.current?.clientHeight || 560) * 0.92;
+      const cell = Math.max(4, Math.round((displayH * dpr) / s.rows));
+      canvas.width = s.cols * cell;
+      canvas.height = s.rows * cell;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const dark = [109, 40, 217]; // purple #6D28D9
+      const bright = [198, 242, 30]; // lime #C6F21E
+      for (let y = 0; y < s.rows; y++) {
+        for (let x = 0; x < s.cols; x++) {
+          const i = (y * s.cols + x) * 4;
+          const a = s.data[i + 3];
+          if (a <= 40) continue;
+          const lum = (0.2126 * s.data[i] + 0.7152 * s.data[i + 1] + 0.0722 * s.data[i + 2]) / 255;
+          const t = Math.pow(lum, 0.85);
+          const r = Math.round(dark[0] + (bright[0] - dark[0]) * t);
+          const g = Math.round(dark[1] + (bright[1] - dark[1]) * t);
+          const b = Math.round(dark[2] + (bright[2] - dark[2]) * t);
+          ctx.fillStyle = `rgba(${r},${g},${b},${(a / 255).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x * cell + cell / 2, y * cell + cell / 2, Math.max(0.6, (0.16 + 0.84 * t) * cell * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (cancelled) return;
+      try {
+        const cols = 110;
+        const rows = Math.max(1, Math.round((cols * img.naturalHeight) / img.naturalWidth));
+        const off = document.createElement("canvas");
+        off.width = cols;
+        off.height = rows;
+        const octx = off.getContext("2d", { willReadFrequently: true });
+        if (!octx) throw new Error("no 2d context");
+        octx.drawImage(img, 0, 0, cols, rows);
+        samplesRef.current = { cols, rows, data: octx.getImageData(0, 0, cols, rows).data };
+        drawDots();
+      } catch {
+        if (!cancelled) setPixelFailed(true);
+      }
+    };
+    img.onerror = () => { if (!cancelled) setPixelFailed(true); };
+    img.src = photo;
+    let raf = 0;
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawDots); });
+    if (ref.current) ro.observe(ref.current);
+    return () => { cancelled = true; ro.disconnect(); cancelAnimationFrame(raf); };
+  }, [photo, ref]);
+
+  /* auto sweep ping-pong; drag/keys pause it, phase resumes smoothly */
+  useEffect(() => {
+    if (!photo || !inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { applySplit(55); return; }
+    let raf = 0;
+    let last = performance.now();
+    if (startRef.current === null) {
+      // start phase so the sweep begins at the initial 55% split
+      const p = Math.acos(1 - 2 * ((55 - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN))) / Math.PI;
+      startRef.current = last - p * SLIDER_MS;
+    }
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (draggingRef.current || now < pausedUntilRef.current) {
+        if (startRef.current !== null) startRef.current += dt; // hold phase while paused
+      } else if (startRef.current !== null) {
+        const t = ((now - startRef.current) / SLIDER_MS) % 2;
+        directionRef.current = t < 1 ? 1 : -1;
+        const p = t < 1 ? t : 2 - t;
+        const eased = (1 - Math.cos(p * Math.PI)) / 2;
+        applySplit(SLIDER_MIN + (SLIDER_MAX - SLIDER_MIN) * eased);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [photo, inView]);
+
+  const splitFromClientX = (clientX: number) => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r || r.width === 0) return;
+    applySplit(((clientX - r.left) / r.width) * 100);
+  };
+  const resumePhaseFromSplit = () => {
+    const clamped = Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, splitRef.current));
+    const frac = (clamped - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN);
+    const p = Math.acos(1 - 2 * frac) / Math.PI; // inverse ease-in-out sine
+    const dir = clamped <= SLIDER_MIN ? 1 : clamped >= SLIDER_MAX ? -1 : directionRef.current;
+    directionRef.current = dir;
+    startRef.current = performance.now() - (dir > 0 ? p : 2 - p) * SLIDER_MS;
+  };
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!photo) return;
+    draggingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    splitFromClientX(e.clientX);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (draggingRef.current) splitFromClientX(e.clientX);
+  };
+  const endDrag = () => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    setAriaSplit(Math.round(splitRef.current));
+    resumePhaseFromSplit();
+    pausedUntilRef.current = performance.now() + 4000;
+  };
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    applySplit(splitRef.current + (e.key === "ArrowRight" ? 4 : -4));
+    setAriaSplit(Math.round(splitRef.current));
+    resumePhaseFromSplit();
+    pausedUntilRef.current = performance.now() + 4000;
+  };
+
+  const photoLayer =
+    "absolute bottom-0 left-1/2 z-[2] h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom";
+
   return (
-    <div ref={ref} className={`about-card panel relative h-[560px] overflow-hidden rounded-[28px] ${inView ? "is-in" : ""}`}
-      style={{ background: "radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--secondary,#6d28d9) 88%, white) 0%, var(--secondary,#6d28d9) 34%, #12082b 72%, #0a0d14 100%)" }}>
+    <div ref={ref}
+      className={`about-card about-slider panel relative h-[560px] touch-pan-y select-none overflow-hidden rounded-[28px] ${photo ? "cursor-ew-resize" : ""} ${inView ? "is-in" : ""}`}
+      style={{
+        background: "radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--secondary,#6d28d9) 88%, white) 0%, var(--secondary,#6d28d9) 34%, #12082b 72%, #0a0d14 100%)",
+      } as React.CSSProperties}
+      role={photo ? "slider" : undefined}
+      aria-label={photo ? "Photo comparison slider: clear insight versus raw data" : undefined}
+      aria-valuemin={photo ? 0 : undefined}
+      aria-valuemax={photo ? 100 : undefined}
+      aria-valuenow={photo ? ariaSplit : undefined}
+      tabIndex={photo ? 0 : undefined}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onKeyDown={onKeyDown}>
       <div className="grid-bg absolute inset-0 opacity-80" aria-hidden />
       <div aria-hidden className="hero-disc-glow absolute bottom-[-24%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-full"
         style={{ background: "radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--secondary,#6d28d9) 92%, white), var(--secondary,#6d28d9) 55%, #170b33 100%)" }} />
       {photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt={name}
-          className="about-photo absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_28px_36px_rgba(0,0,0,.55)]"
-          style={{ transform: `translateX(-50%) translateY(${offset.toFixed(1)}px)` }} />
+        <>
+          {/* ellipse pedestal rings at the base */}
+          <svg aria-hidden viewBox="0 0 400 90" preserveAspectRatio="none"
+            className="about-rings pointer-events-none absolute bottom-1 left-1/2 z-[1] h-[86px] w-[82%] -translate-x-1/2">
+            <ellipse cx="200" cy="45" rx="196" ry="40" fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.2" />
+            <ellipse cx="200" cy="45" rx="158" ry="31" fill="none" stroke="color-mix(in srgb, var(--primary,#c6f21e) 42%, transparent)" strokeWidth="1.2" strokeDasharray="5 7" />
+            <ellipse cx="200" cy="45" rx="116" ry="22" fill="none" stroke="rgba(255,255,255,.10)" strokeWidth="1" />
+          </svg>
+
+          <div className="absolute inset-0" style={{ transform: `translateY(${offset.toFixed(1)}px)` }}>
+            {/* bottom layer: pixel-dot matrix version (full width) */}
+            {pixelFailed ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo} alt="" aria-hidden draggable={false}
+                  className={`${photoLayer} about-pixel-fallback-img`} />
+                <div className="about-pixel-fallback-dots absolute inset-0 z-[3]" aria-hidden />
+              </>
+            ) : (
+              <canvas ref={canvasRef} aria-hidden className={photoLayer} />
+            )}
+            {/* top layer: clear photo, clipped to the left of the divider */}
+            <div className="about-slider-clear absolute inset-0 z-[4]" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt={name} draggable={false}
+                className={`${photoLayer} drop-shadow-[0_28px_36px_rgba(0,0,0,.55)]`} />
+            </div>
+          </div>
+
+          {/* divider line + handle */}
+          <div aria-hidden className="about-slider-divider pointer-events-none absolute inset-y-0 z-20 w-[2px] -translate-x-1/2 bg-primary shadow-[0_0_18px_var(--primary,#c6f21e)]">
+            <span className="about-slider-handle absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-[15px] font-black leading-none text-black">
+              ↔
+            </span>
+          </div>
+
+          <span style={{ animationDelay: "0s" }}
+            className="animate-bob-strong absolute left-5 top-5 z-30 rounded-full border border-white/45 bg-black/35 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+            CLEAR INSIGHT
+          </span>
+          <span style={{ animationDelay: "1.4s" }}
+            className="animate-bob-strong absolute right-5 top-5 z-30 rounded-full border border-primary/70 bg-black/35 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary backdrop-blur-md">
+            RAW DATA
+          </span>
+
+          <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 gap-2" aria-hidden>
+            {["Tracking", "Analytics", "Growth"].map((label) => (
+              <span key={label} className="glass-chip rounded-full px-4 py-2 text-[12.5px] font-semibold text-white">
+                {label}
+              </span>
+            ))}
+          </div>
+        </>
       ) : (
         <div className="absolute inset-0 flex items-center justify-center p-8">{children}</div>
       )}
-      <div className="pixel-dissolve absolute inset-y-0 right-0 w-1/2" aria-hidden />
-      <span style={{ animationDelay: "0s" }} className="glass-chip animate-bob-strong absolute left-5 top-5 z-10 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Clear insight</span>
-      <span style={{ animationDelay: "1.4s" }} className="glass-chip animate-bob-strong absolute bottom-5 right-5 z-10 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-300">Raw data</span>
     </div>
   );
 }
