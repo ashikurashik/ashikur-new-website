@@ -1,7 +1,7 @@
 name: Extract ZIP
 on:
   push:
-    paths: ["ashikur-new-website-v1.zip"]
+    paths: ["zihad-tracking-v2.zip"]
 permissions:
   contents: write
 jobs:
@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract site ZIP
         run: |
-          unzip -o ashikur-new-website-v1.zip
-          rm ashikur-new-website-v1.zip
+          unzip -o zihad-tracking-v2.zip
+          rm zihad-tracking-v2.zip
       - name: Commit extracted files
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Extract ashikur-new-website-v1" || echo "nothing to commit"
+          git commit -m "Extract zihad-tracking-v2" || echo "nothing to commit"
           git push
