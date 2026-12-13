@@ -1,0 +1,22 @@
+name: Extract ZIP
+on:
+  push:
+    paths: ["ashikur-new-website-v1.zip"]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site ZIP
+        run: |
+          unzip -o ashikur-new-website-v1.zip
+          rm ashikur-new-website-v1.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Extract ashikur-new-website-v1" || echo "nothing to commit"
+          git push
