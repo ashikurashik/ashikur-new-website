@@ -11,7 +11,7 @@ function useInView<T extends HTMLElement>(threshold = 0.25) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setInView(true); return; }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }),
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold, rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -21,7 +21,7 @@ function useInView<T extends HTMLElement>(threshold = 0.25) {
 
 /** One masked heading line that rises into place on scroll. */
 export function RevealLine({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const { ref, inView } = useInView<HTMLSpanElement>(0.4);
+  const { ref, inView } = useInView<HTMLSpanElement>(0.05);
   return (
     <span ref={ref} className={`reveal-line ${inView ? "is-in" : ""} ${className}`}>
       <span style={{ transitionDelay: `${delay}ms` }}>{children}</span>
@@ -30,7 +30,7 @@ export function RevealLine({ children, delay = 0, className = "" }: { children: 
 }
 
 export function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+  const { ref, inView } = useInView<HTMLDivElement>(0.05);
   return (
     <div ref={ref} className={`fade-up ${inView ? "is-in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
@@ -41,12 +41,16 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
 /* ---------- header ---------- */
 export function SiteHeader({ services }: { services: string[] }) {
   const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
   useEffect(() => {
+    setMounted(true);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+      setScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -61,10 +65,10 @@ export function SiteHeader({ services }: { services: string[] }) {
     { label: "Contact", href: "#contact" },
   ];
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-5 sm:pt-5">
-      <div className="panel relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 overflow-visible rounded-full pl-6 pr-2.5 shadow-[0_18px_50px_rgba(0,0,0,.5)] backdrop-blur-xl">
-        <a href="#home" className="font-display text-[28px] font-extrabold leading-none text-white">
-          ZiHaD<span className="text-primary">.</span>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 px-4 sm:px-5 ${mounted ? "is-mounted" : ""} ${scrolled ? "pt-2 sm:pt-2.5" : "pt-4 sm:pt-5"}`}>
+      <div className={`panel relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 overflow-visible rounded-full pl-6 pr-2.5 transition-all duration-500 ${scrolled ? "h-14 shadow-[0_24px_64px_rgba(0,0,0,.72)] backdrop-blur-2xl" : "h-16 shadow-[0_18px_50px_rgba(0,0,0,.5)] backdrop-blur-xl"}`}>
+        <a href="#home" className="group font-display text-[28px] font-extrabold leading-none text-white">
+          ZiHaD<span className="logo-dot text-primary">.</span>
         </a>
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-black/45 p-1.5 lg:flex" aria-label="Main">
           {nav.map((n) => (
@@ -72,7 +76,7 @@ export function SiteHeader({ services }: { services: string[] }) {
               <a
                 href={n.href}
                 onClick={n.dropdown ? (e) => { e.preventDefault(); setDrop((d) => !d); } : undefined}
-                className={`flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-semibold transition ${
+                className={`flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-semibold transition-all duration-300 hover:-translate-y-px ${
                   n.active ? "bg-primary text-black" : "text-gray-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -92,8 +96,8 @@ export function SiteHeader({ services }: { services: string[] }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="#contact" className="hidden h-11 w-[150px] items-center justify-center gap-1.5 rounded-full bg-primary text-[15px] font-bold text-black transition hover:brightness-110 sm:flex">
-            Book a Call <span aria-hidden>→</span>
+          <a href="#contact" className="group hidden h-11 w-[150px] items-center justify-center gap-1.5 rounded-full bg-primary text-[15px] font-bold text-black shadow-[0_10px_28px_color-mix(in_srgb,var(--primary,#c6f21e)_30%,transparent)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:flex">
+            Book a Call <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </a>
           <button onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white lg:hidden">
@@ -131,7 +135,7 @@ export function LiveEventCard() {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="glass-chip w-[218px] rounded-3xl p-4">
+    <div className="glass-chip animate-float-card w-[218px] rounded-3xl p-4">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.18em] text-gray-300">
           <span className="pulse-dot h-2 w-2 rounded-full bg-primary" /> Live event
@@ -142,7 +146,7 @@ export function LiveEventCard() {
       <div className="mt-2 flex items-end justify-between gap-3">
         <span className="text-[11.5px] leading-tight text-gray-400">GA4 · GTM · Meta CAPI<br />deduplicated</span>
         <svg width="64" height="26" viewBox="0 0 64 26" fill="none" aria-hidden>
-          <polyline points="0,21 10,17 20,19 30,11 40,13 50,6 64,3" stroke="var(--primary,#c6f21e)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline key={EVENTS[i]} className="spark-draw" points="0,21 10,17 20,19 30,11 40,13 50,6 64,3" stroke="var(--primary,#c6f21e)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
     </div>
@@ -326,6 +330,48 @@ export function ProcessTimeline({ steps }: { steps: { title: string; description
           );
         })}
       </ol>
+    </div>
+  );
+}
+
+/* ---------- about visual: clip reveal + parallax cutout ---------- */
+export function AboutVisual({ photo, name, children }: { photo: string; name: string; children?: React.ReactNode }) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.12);
+  const [offset, setOffset] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const centerDelta = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        setOffset(Math.max(-20, Math.min(20, -centerDelta * 36)));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [ref]);
+  return (
+    <div ref={ref} className={`about-card panel relative h-[560px] overflow-hidden rounded-[28px] ${inView ? "is-in" : ""}`}
+      style={{ background: "radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--secondary,#6d28d9) 88%, white) 0%, var(--secondary,#6d28d9) 34%, #12082b 72%, #0a0d14 100%)" }}>
+      <div className="grid-bg absolute inset-0 opacity-80" aria-hidden />
+      <div aria-hidden className="hero-disc-glow absolute bottom-[-24%] left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-full"
+        style={{ background: "radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--secondary,#6d28d9) 92%, white), var(--secondary,#6d28d9) 55%, #170b33 100%)" }} />
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt={name}
+          className="about-photo absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_28px_36px_rgba(0,0,0,.55)]"
+          style={{ transform: `translateX(-50%) translateY(${offset.toFixed(1)}px)` }} />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center p-8">{children}</div>
+      )}
+      <div className="pixel-dissolve absolute inset-y-0 right-0 w-1/2" aria-hidden />
+      <span style={{ animationDelay: "0s" }} className="glass-chip animate-bob-strong absolute left-5 top-5 z-10 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Clear insight</span>
+      <span style={{ animationDelay: "1.4s" }} className="glass-chip animate-bob-strong absolute bottom-5 right-5 z-10 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-300">Raw data</span>
     </div>
   );
 }

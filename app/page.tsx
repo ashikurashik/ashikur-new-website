@@ -1,7 +1,7 @@
 import { getCurrentDb } from "@/lib/contentServer";
 import ContactForm from "@/components/ContactForm";
 import {
-  SiteHeader, LiveEventCard, RevealLine, FadeUp, StatementScrub, WorkSection, ProcessTimeline,
+  SiteHeader, LiveEventCard, RevealLine, FadeUp, StatementScrub, WorkSection, ProcessTimeline, AboutVisual,
 } from "@/components/HomeMotion";
 
 // v4: close template/animation match (style only), ZiHaD content, admin-driven.
@@ -129,8 +129,8 @@ export default async function Home() {
             </FadeUp>
             <FadeUp delay={520}>
               <div className="mt-9 flex flex-wrap gap-4">
-                <a href="#contact" className="flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-black shadow-[0_16px_40px_color-mix(in_srgb,var(--primary,#c6f21e)_32%,transparent)] transition hover:-translate-y-0.5 hover:brightness-110">
-                  Get a Free Tracking Audit <span aria-hidden>→</span>
+                <a href="#contact" className="btn-lift group flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-black shadow-[0_16px_40px_color-mix(in_srgb,var(--primary,#c6f21e)_32%,transparent)] transition hover:-translate-y-0.5 hover:brightness-110">
+                  Get a Free Tracking Audit <span aria-hidden className="btn-arrow">→</span>
                 </a>
                 <a href="#work" className="flex h-14 items-center rounded-full border border-white/20 px-7 font-semibold text-white transition hover:border-primary hover:text-primary">
                   View My Work
@@ -154,37 +154,40 @@ export default async function Home() {
             </FadeUp>
           </div>
 
-          <FadeUp delay={300} className="relative mx-auto w-full max-w-[520px]">
-            <div className="relative mx-auto aspect-square w-full max-w-[470px]">
-              <div className="orbit-ring animate-spin-slow absolute inset-0" aria-hidden />
-              <div className="orbit-ellipse absolute inset-x-[-7%] top-1/2 h-[86%] -translate-y-1/2" aria-hidden />
-              <div className="absolute left-1/2 top-1/2 h-[76%] w-[76%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full shadow-[0_40px_110px_rgba(0,0,0,.6)]"
-                style={{ background: "radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--secondary,#6d28d9) 88%, white), var(--secondary,#6d28d9) 52%, #170b33 100%)" }}>
-                {photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={photo} alt={db.profile.name} className="h-full w-full scale-[1.06] object-cover object-top" />
-                ) : (
-                  <div className="flex h-full items-center justify-center p-8"><TrackingPanel className="w-full" /></div>
-                )}
+          <div className="relative mx-auto w-full max-w-[540px]">
+            <div className="relative mx-auto aspect-square w-full max-w-[500px]">
+              <div className="orbit-ring animate-spin-slow absolute inset-[1%] rounded-full" aria-hidden />
+              <div className="orbit-ellipse-wrap absolute inset-[-4%]" aria-hidden>
+                <div className="orbit-ellipse absolute inset-0" />
               </div>
-              <div aria-hidden className="absolute bottom-[4%] left-1/2 h-10 w-[62%] -translate-x-1/2 rounded-[100%] bg-black/70 blur-xl" />
+              <div aria-hidden className="absolute bottom-[5%] left-1/2 h-12 w-[64%] -translate-x-1/2 rounded-[100%] bg-black/75 blur-xl" />
+              <div className="hero-disc absolute left-1/2 top-1/2 h-[74%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{ background: "radial-gradient(circle at 32% 22%, color-mix(in srgb, var(--secondary,#6d28d9) 90%, white), var(--secondary,#6d28d9) 52%, #170b33 100%)" }} />
+              {photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={photo} alt={db.profile.name}
+                  className="hero-photo absolute bottom-[9%] left-1/2 z-[5] h-[90%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_30px_38px_rgba(0,0,0,.58)]" />
+              ) : (
+                <div className="absolute inset-0 z-[5] flex items-center justify-center p-10"><TrackingPanel className="hero-photo-fallback w-full max-w-[380px]" /></div>
+              )}
               {[
-                ["GA4", "left-[-2%] top-[16%]", "0s"], ["Tag Manager", "right-[2%] top-[52%]", ".9s"],
-                ["Meta CAPI", "bottom-[14%] left-[3%]", "1.7s"], ["Google Ads", "bottom-[2%] right-[16%]", ".45s"],
-              ].map(([label, pos, delay]) => (
-                <span key={label} style={{ animationDelay: delay }}
-                  className={`glass-chip animate-bob absolute ${pos} z-10 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white`}>
-                  <span className="h-2 w-2 rounded-full bg-primary" />{label}
+                ["GA4", "left-[-1%] top-[18%]", "0s", "3.6s"], ["Tag Manager", "right-[0%] top-[54%]", ".9s", "4.4s"],
+                ["Meta CAPI", "bottom-[15%] left-[2%]", "1.7s", "5s"], ["Google Ads", "bottom-[3%] right-[15%]", ".45s", "4s"],
+              ].map(([label, pos, delay, dur]) => (
+                <span key={label} style={{ animationDelay: delay, animationDuration: dur }}
+                  className={`glass-chip animate-bob-strong absolute ${pos} z-10 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white`}>
+                  <span className="pulse-dot h-2 w-2 rounded-full bg-primary" />{label}
                 </span>
               ))}
-              <div className="absolute -right-2 top-[-14px] z-20 sm:right-[-18px]">
+              <div className="absolute -right-2 top-[-18px] z-20 sm:right-[-22px]">
                 <LiveEventCard />
-                <p className="mt-3 flex items-center justify-end gap-2 pr-1 text-[13px] font-medium text-gray-300">
+                <p style={{ animationDelay: ".7s", animationDuration: "4.2s" }}
+                  className="glass-chip animate-bob-strong mt-3 ml-auto flex w-max items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-gray-100">
                   <span className="pulse-dot h-2 w-2 rounded-full bg-emerald-400" /> Available now
                 </p>
               </div>
             </div>
-          </FadeUp>
+          </div>
         </div>
       </section>
 
@@ -242,22 +245,9 @@ export default async function Home() {
       <section id="about" className="relative overflow-hidden">
         <Glow className="left-[-160px] top-40 h-[420px] w-[420px]" />
         <div className={`${CONTAINER} ${SECTION} relative grid items-center gap-14 lg:grid-cols-[46%_54%]`}>
-          <FadeUp>
-            <div className="panel relative h-[560px] overflow-hidden rounded-[28px]">
-              {photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photo} alt={db.profile.name} className="absolute inset-0 h-full w-full object-cover object-top" />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center p-8"
-                  style={{ background: "radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--secondary,#6d28d9) 70%, transparent), transparent 62%), #0a0d14" }}>
-                  <TrackingPanel className="w-full max-w-[380px]" />
-                </div>
-              )}
-              <div className="pixel-dissolve absolute inset-y-0 right-0 w-1/2" aria-hidden />
-              <span className="glass-chip absolute left-5 top-5 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Clear insight</span>
-              <span className="glass-chip absolute bottom-5 right-5 rounded-full px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-300">Raw data</span>
-            </div>
-          </FadeUp>
+          <AboutVisual photo={photo} name={db.profile.name}>
+            <TrackingPanel className="w-full max-w-[380px]" />
+          </AboutVisual>
           <div>
             <p className="eyebrow">About me</p>
             <h2 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,3.625rem)] font-extrabold leading-[1.06] text-white">
@@ -281,8 +271,8 @@ export default async function Home() {
                 ))}
               </ul>
               <div className="mt-10 flex flex-wrap gap-4">
-                <a href="#contact" className="flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-black transition hover:-translate-y-0.5 hover:brightness-110">
-                  Book a Call <span aria-hidden>→</span>
+                <a href="#contact" className="btn-lift group flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-black transition hover:-translate-y-0.5 hover:brightness-110">
+                  Book a Call <span aria-hidden className="btn-arrow">→</span>
                 </a>
                 <a href="#services" className="flex h-14 items-center rounded-full border border-white/20 px-7 font-semibold text-white transition hover:border-primary hover:text-primary">
                   View My Services
@@ -396,7 +386,7 @@ export default async function Home() {
             </p>
             <a href={youtube?.url || "#contact"} target="_blank" rel="noreferrer"
               className="flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-black transition hover:brightness-110">
-              Visit My YouTube Channel <span aria-hidden>→</span>
+              Visit My YouTube Channel <span aria-hidden className="btn-arrow">→</span>
             </a>
           </FadeUp>
         </div>
@@ -433,7 +423,7 @@ export default async function Home() {
                 to documentation your team can actually use.
               </p>
               <a href="#contact" className="mt-8 inline-flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-bold text-black transition hover:-translate-y-0.5 hover:brightness-110">
-                Start With an Audit <span aria-hidden>→</span>
+                Start With an Audit <span aria-hidden className="btn-arrow">→</span>
               </a>
             </FadeUp>
           </div>
@@ -461,7 +451,7 @@ export default async function Home() {
             </p>
             <a href={youtube?.url || "#contact"} target="_blank" rel="noreferrer"
               className="mt-7 flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-black transition hover:brightness-110">
-              Watch on YouTube <span aria-hidden>→</span>
+              Watch on YouTube <span aria-hidden className="btn-arrow">→</span>
             </a>
           </div>
         </FadeUp>
@@ -484,8 +474,8 @@ export default async function Home() {
                 I&rsquo;ll take a look and suggest the best way forward.
               </p>
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <a href="#contact" className="flex h-14 items-center gap-2 rounded-full bg-primary px-8 font-bold text-black transition hover:-translate-y-0.5 hover:brightness-110">
-                  Get a Free Tracking Audit <span aria-hidden>→</span>
+                <a href="#contact" className="btn-lift group flex h-14 items-center gap-2 rounded-full bg-primary px-8 font-bold text-black transition hover:-translate-y-0.5 hover:brightness-110">
+                  Get a Free Tracking Audit <span aria-hidden className="btn-arrow">→</span>
                 </a>
                 <a href="#work" className="flex h-14 items-center rounded-full border border-white/20 px-8 font-semibold text-white transition hover:border-primary hover:text-primary">
                   View My Work
@@ -527,7 +517,7 @@ export default async function Home() {
                   Available now. I reply within one business day.
                 </p>
                 <a href="#contact" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary transition hover:gap-3.5">
-                  Prefer a call? Book a time <span aria-hidden>→</span>
+                  Prefer a call? Book a time <span aria-hidden className="btn-arrow">→</span>
                 </a>
               </FadeUp>
             </div>
@@ -581,7 +571,7 @@ export default async function Home() {
                 Let&rsquo;s talk through your setup and what you want to measure.
               </p>
               <a href="#contact" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-black transition hover:brightness-110">
-                Book a Call <span aria-hidden>→</span>
+                Book a Call <span aria-hidden className="btn-arrow">→</span>
               </a>
             </div>
           </div>
